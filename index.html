@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RankSignal Digital — Websites, SEO, Google Ads & Meta Ads</title>
+<meta name="description" content="RankSignal Digital builds websites and runs SEO, Google Ads and Meta Ads campaigns that grow your business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1220;
+    --surface:#121B2E;
+    --surface-2:#182541;
+    --line:#26314a;
+    --text:#ECEEF3;
+    --muted:#8A93A8;
+    --signal:#C6FF3D;
+    --signal-dim:#8fbf2a;
+    --blue:#6E8BFF;
+    --radius:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 4px rgba(198,255,61,.15);}
+  @media (prefers-reduced-motion: no-preference){
+    .pulse::before{animation:pulse 1.8s ease-out infinite;}
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(198,255,61,.35);}
+    100%{box-shadow:0 0 0 10px rgba(198,255,61,0);}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    background:rgba(11,18,32,.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{font-size:1.25rem; font-weight:700; letter-spacing:-.01em; display:flex; align-items:center; gap:10px;}
+  .brand .dot{width:10px; height:10px; border-radius:2px; background:var(--signal); transform:rotate(45deg);}
+  .brand span.sub{color:var(--muted); font-weight:500; font-size:.65rem; font-family:'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; margin-left:2px;}
+  .navlinks{display:flex; gap:32px; font-size:.92rem; color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  .nav-cta{
+    display:flex; align-items:center; gap:14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:11px 22px; border-radius:999px;
+    font-weight:600; font-size:.9rem;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-solid{background:var(--signal); color:#0B1220;}
+  .btn-solid:hover{background:#d4ff66;}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--blue);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--text);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 90px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5vw, 3.6rem);
+    font-weight:700; line-height:1.05; letter-spacing:-.02em;
+    margin:18px 0 20px;
+  }
+  .hero h1 em{font-style:normal; color:var(--signal);}
+  .hero p.lead{color:var(--muted); font-size:1.08rem; max-width:520px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* dashboard mock */
+  .mock{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .mock-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .mock-head .mono{font-size:.72rem; color:var(--muted); letter-spacing:.08em;}
+  .mock-dots{display:flex; gap:6px;}
+  .mock-dots span{width:8px; height:8px; border-radius:50%; background:var(--line);}
+  .mock-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0; border-top:1px solid var(--line);
+  }
+  .mock-row:first-of-type{border-top:none;}
+  .mock-row .label{font-size:.88rem; color:var(--text);}
+  .mock-row .metric{font-family:'IBM Plex Mono',monospace; font-size:.95rem; font-weight:600; color:var(--signal);}
+  .mock-row .metric.blue{color:var(--blue);}
+  .bar-track{width:100%; height:6px; background:var(--surface-2); border-radius:4px; margin-top:8px; overflow:hidden;}
+  .bar-fill{height:100%; background:linear-gradient(90deg,var(--blue),var(--signal)); border-radius:4px;}
+
+  /* ticker */
+  .ticker-outer{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--surface); overflow:hidden; white-space:nowrap;
+    padding:14px 0;
+  }
+  .ticker-track{display:inline-flex; gap:48px; animation:scroll 26s linear infinite;}
+  .ticker-outer:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .ticker-item{font-family:'IBM Plex Mono',monospace; font-size:.85rem; color:var(--muted); display:inline-flex; gap:10px; align-items:center;}
+  .ticker-item b{color:var(--signal); font-weight:600;}
+  .ticker-item .up{color:var(--signal);}
+  .ticker-item .down{color:var(--blue);}
+
+  /* ---------- SECTIONS GENERIC ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem); margin-top:14px; letter-spacing:-.01em;}
+  .section-head p{color:var(--muted); margin-top:14px; font-size:1.02rem;}
+
+  /* services */
+  .services-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .service-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 24px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .service-card:hover{border-color:var(--signal); transform:translateY(-4px);}
+  .service-icon{width:44px; height:44px; border-radius:10px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; margin-bottom:18px;}
+  .service-card h3{font-size:1.08rem; margin-bottom:10px;}
+  .service-card p{color:var(--muted); font-size:.9rem;}
+  .service-tag{
+    display:inline-block; margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:.7rem;
+    color:var(--signal); letter-spacing:.06em; text-transform:uppercase;
+  }
+
+  /* process */
+  .process{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+  .process-step{padding:0 24px; position:relative;}
+  .process-step + .process-step{border-left:1px solid var(--line);}
+  .step-num{font-family:'IBM Plex Mono',monospace; color:var(--signal); font-size:.8rem; letter-spacing:.08em;}
+  .process-step h3{margin:14px 0 10px; font-size:1.05rem;}
+  .process-step p{color:var(--muted); font-size:.9rem;}
+
+  /* stats */
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  .stat b{display:block; font-family:'Space Grotesk',sans-serif; font-size:clamp(1.8rem,3vw,2.6rem); color:var(--signal);}
+  .stat span{color:var(--muted); font-size:.85rem;}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .contact-info h2{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .contact-info p{color:var(--muted); margin:16px 0 26px; max-width:440px;}
+  .contact-channels{display:flex; flex-direction:column; gap:14px;}
+  .channel{
+    display:flex; align-items:center; gap:14px; background:var(--surface);
+    border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  }
+  .channel .ic{width:38px; height:38px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .channel .txt small{display:block; color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; font-family:'IBM Plex Mono',monospace;}
+  .channel .txt strong{font-size:.98rem;}
+
+  form.card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:7px; font-family:'IBM Plex Mono',monospace; letter-spacing:.03em;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--surface-2); border:1px solid var(--line); border-radius:9px;
+    padding:12px 14px; color:var(--text); font-family:'Inter',sans-serif; font-size:.94rem;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--blue); outline-offset:1px;}
+  .field textarea{resize:vertical; min-height:90px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .form-actions{display:flex; gap:12px; margin-top:6px; flex-wrap:wrap;}
+  .hint{color:var(--muted); font-size:.78rem; margin-top:10px;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line); padding:44px 0 30px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .foot-links{display:flex; gap:26px; color:var(--muted); font-size:.88rem;}
+  .foot-links a:hover{color:var(--text);}
+  .copyright{color:var(--muted); font-size:.8rem; margin-top:26px;}
+
+  /* ---------- FAB (call/whatsapp toggle) ---------- */
+  .fab-wrap{
+    position:fixed; right:22px; bottom:24px; z-index:300;
+    display:flex; flex-direction:column; align-items:flex-end; gap:12px;
+  }
+  .fab-toggle{
+    display:flex; align-items:center; background:var(--surface); border:1px solid var(--line);
+    border-radius:999px; padding:4px; gap:2px; box-shadow:0 10px 30px -12px rgba(0,0,0,.6);
+  }
+  .fab-toggle button{
+    border:none; background:transparent; color:var(--muted); font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; padding:8px 14px; border-radius:999px;
+    cursor:pointer; display:flex; align-items:center; gap:6px; transition:background .2s, color .2s;
+  }
+  .fab-toggle button.active{background:var(--signal); color:#0B1220; font-weight:600;}
+  .fab-main{
+    width:60px; height:60px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--signal); color:#0B1220; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 14px 30px -10px rgba(198,255,61,.5);
+    position:relative; transition:transform .18s ease, background .2s ease;
+  }
+  .fab-main:hover{transform:scale(1.06);}
+  .fab-main.mode-call{background:var(--blue); box-shadow:0 14px 30px -10px rgba(110,139,255,.55);}
+  .fab-main::before{
+    content:''; position:absolute; inset:0; border-radius:50%;
+  }
+  .fab-label{
+    font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line); padding:5px 10px; border-radius:999px;
+    position:absolute; right:70px; bottom:18px; white-space:nowrap; opacity:0; pointer-events:none;
+    transition:opacity .18s ease;
+  }
+  .fab-main:hover + .fab-label, .fab-main:focus + .fab-label{opacity:1;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:repeat(2,1fr);}
+    .process-step + .process-step{border-left:none; border-top:1px solid var(--line); padding-top:26px; margin-top:26px;}
+    .stats-grid{grid-template-columns:repeat(2,1fr); row-gap:32px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .mock{max-width:520px;}
+  }
+  @media (max-width:720px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .nav-cta .btn-ghost{display:none;}
+    .hero{padding:140px 0 60px;}
+    .services-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{flex-direction:column; align-items:flex-start;}
+  }
+  .mobile-menu{
+    display:none; position:fixed; inset:72px 0 0 0; background:var(--ink); z-index:190;
+    padding:30px 24px; flex-direction:column; gap:22px; font-size:1.1rem;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--text); border-bottom:1px solid var(--line); padding-bottom:16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand"><span class="dot"></span>RankSignal<span class="sub">Digital</span></a>
+    <ul class="navlinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Get a quote</a>
+      <a href="https://wa.me/919670049794?text=Hi%2C%20I%27m%20interested%20in%20your%20SEO%2FAds%20services" class="btn btn-solid" target="_blank" rel="noopener">WhatsApp Us</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#results">Results</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow pulse">Websites · SEO · Google Ads · Meta Ads</span>
+        <h1>Get found first.<br>Get chosen <em>every</em> time.</h1>
+        <p class="lead">We build fast websites and run SEO, Google Ads and Meta Ads campaigns that turn searches and scrolls into paying customers — tracked in numbers, not promises.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-solid">Get a Free Audit</a>
+          <a href="https://wa.me/919670049794?text=Hi%2C%20I%27d%20like%20a%20free%20marketing%20audit" target="_blank" rel="noopener" class="btn btn-ghost">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-head">
+          <span class="mono">CAMPAIGN_OVERVIEW.LIVE</span>
+          <div class="mock-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mock-row">
+          <span class="label">Google Search Ranking</span>
+          <span class="metric">#1 ▲</span>
+        </div>
+        <div class="mock-row">
+          <div style="width:100%">
+            <div style="display:flex; justify-content:space-between;"><span class="label">Google Ads ROAS</span><span class="metric">4.8x</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+          </div>
+        </div>
+        <div class="mock-row">
+          <div style="width:100%">
+            <div style="display:flex; justify-content:space-between;"><span class="label">Meta Ads Cost / Lead</span><span class="metric blue">▼ 62%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+          </div>
+        </div>
+        <div class="mock-row">
+          <span class="label">Site Speed Score</span>
+          <span class="metric">98 / 100</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-outer">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Four services. One growth engine.</h2>
+        <p>Every service is built to feed the others — your site converts what your ads and rankings bring in.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="#C6FF3D" stroke-width="1.6"/><path d="M3 8h18" stroke="#C6FF3D" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Website Design & Development</h3>
+          <p>Fast, mobile-first websites built to load quickly, rank well and turn visitors into enquiries.</p>
+          <span class="service-tag">Build</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#C6FF3D" stroke-width="1.6"/><path d="M21 21l-4.3-4.3" stroke="#C6FF3D" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>SEO — Search Ranking</h3>
+          <p>On-page, technical and content SEO to move your business up Google for the searches that matter.</p>
+          <span class="service-tag">Rank</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#C6FF3D" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#C6FF3D" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Google Ads</h3>
+          <p>Search and Display campaigns built around intent, tuned weekly for lower cost-per-lead.</p>
+          <span class="service-tag">Convert</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#C6FF3D" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="#C6FF3D" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Meta Ads</h3>
+          <p>Facebook & Instagram campaigns with scroll-stopping creative and precise audience targeting.</p>
+          <span class="service-tag">Reach</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How we work</span>
+        <h2>A four-step process, repeated every month.</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-num mono">01 / DISCOVER</span>
+          <h3>Audit</h3>
+          <p>We review your site, rankings and ad accounts to find the fastest wins.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num mono">02 / PLAN</span>
+          <h3>Strategy</h3>
+          <p>A plan across SEO, Google Ads and Meta Ads matched to your budget and goals.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num mono">03 / LAUNCH</span>
+          <h3>Build & Run</h3>
+          <p>Site changes go live, campaigns launch, tracking is set up from day one.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num mono">04 / SCALE</span>
+          <h3>Optimize</h3>
+          <p>Weekly reviews cut what's wasting spend and scale what's working.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Track record</span>
+        <h2>Numbers our clients ask us for.</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><b>120+</b><span>Businesses served</span></div>
+        <div class="stat"><b>4.6x</b><span>Average Ads ROAS</span></div>
+        <div class="stat"><b>#1–3</b><span>Typical ranking position</span></div>
+        <div class="stat"><b>58%</b><span>Avg. drop in cost per lead</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Tell us what you're selling. We'll tell you how to sell more of it.</h2>
+        <p>Reach out directly, or send the form and we'll open it straight in WhatsApp for you.</p>
+        <div class="contact-channels">
+          <a class="channel" href="tel:+919670049794">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z" stroke="#C6FF3D" stroke-width="1.5"/></svg></span>
+            <span class="txt"><small>Call</small><strong>+91 96700 49794</strong></span>
+          </a>
+          <a class="channel" href="https://wa.me/919670049794" target="_blank" rel="noopener">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5A10.6 10.6 0 0 0 3.3 16.3L2 22l5.8-1.5a10.6 10.6 0 0 0 12.7-17z" stroke="#C6FF3D" stroke-width="1.4"/></svg></span>
+            <span class="txt"><small>WhatsApp</small><strong>+91 96700 49794</strong></span>
+          </a>
+        </div>
+      </div>
+
+      <form class="card" id="leadForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" required placeholder="10-digit number">
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">Service needed</label>
+          <select id="service">
+            <option>Website Design & Development</option>
+            <option>SEO</option>
+            <option>Google Ads</option>
+            <option>Meta Ads</option>
+            <option>All of the above</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us a bit about your business"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-solid">Send via WhatsApp</button>
+          <a href="tel:+919670049794" class="btn btn-ghost">Call instead</a>
+        </div>
+        <p class="hint">Sending opens WhatsApp with your details pre-filled — nothing is stored on this site.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#top" class="brand"><span class="dot"></span>RankSignal<span class="sub">Digital</span></a>
+      <div class="foot-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+919670049794">+91 96700 49794</a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 RankSignal Digital. Websites, SEO, Google Ads & Meta Ads.</p>
+  </div>
+</footer>
+
+<!-- Floating Call / WhatsApp toggle -->
+<div class="fab-wrap">
+  <div class="fab-toggle" role="tablist" aria-label="Choose contact method">
+    <button id="modeMessage" class="active" role="tab" aria-selected="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5A10.6 10.6 0 0 0 3.3 16.3L2 22l5.8-1.5a10.6 10.6 0 0 0 12.7-17z" stroke="currentColor" stroke-width="1.6"/></svg>
+      Message
+    </button>
+    <button id="modeCall" role="tab" aria-selected="false">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z" stroke="currentColor" stroke-width="1.6"/></svg>
+      Call
+    </button>
+  </div>
+  <a href="https://wa.me/919670049794" target="_blank" rel="noopener" id="fabMain" class="fab-main" aria-label="Contact us on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5A10.6 10.6 0 0 0 3.3 16.3L2 22l5.8-1.5a10.6 10.6 0 0 0 12.7-17z" stroke="#0B1220" stroke-width="1.7"/></svg>
+  </a>
+  <span class="fab-label" id="fabLabel">Chat on WhatsApp</span>
+</div>
+
+<script>
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Ticker content (duplicated for seamless loop)
+  const tickerItems = [
+    '<span class="ticker-item">SEO <span class="up">▲ #1 rankings</span></span>',
+    '<span class="ticker-item">Google Ads <b>ROAS 4.8x</b></span>',
+    '<span class="ticker-item">Meta Ads <span class="up">CPL ▼ 62%</span></span>',
+    '<span class="ticker-item">Website Speed <b>98/100</b></span>',
+    '<span class="ticker-item">Organic Traffic <span class="up">▲ 214%</span></span>',
+    '<span class="ticker-item">Ad Spend Managed <b>₹2.4Cr+</b></span>'
+  ];
+  document.getElementById('tickerTrack').innerHTML = (tickerItems.concat(tickerItems)).join('');
+
+  // Call / Message toggle FAB
+  const WHATSAPP = 'https://wa.me/919670049794';
+  const TEL = 'tel:+919670049794';
+  const fabMain = document.getElementById('fabMain');
+  const fabLabel = document.getElementById('fabLabel');
+  const modeMessage = document.getElementById('modeMessage');
+  const modeCall = document.getElementById('modeCall');
+
+  function setMode(mode){
+    if(mode === 'call'){
+      fabMain.href = TEL;
+      fabMain.target = '_self';
+      fabMain.classList.add('mode-call');
+      fabMain.setAttribute('aria-label','Call us');
+      fabMain.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z" stroke="#0B1220" stroke-width="1.7"/></svg>';
+      fabLabel.textContent = 'Call now';
+      modeCall.classList.add('active'); modeCall.setAttribute('aria-selected','true');
+      modeMessage.classList.remove('active'); modeMessage.setAttribute('aria-selected','false');
+    } else {
+      fabMain.href = WHATSAPP;
+      fabMain.target = '_blank';
+      fabMain.classList.remove('mode-call');
+      fabMain.setAttribute('aria-label','Contact us on WhatsApp');
+      fabMain.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5A10.6 10.6 0 0 0 3.3 16.3L2 22l5.8-1.5a10.6 10.6 0 0 0 12.7-17z" stroke="#0B1220" stroke-width="1.7"/></svg>';
+      fabLabel.textContent = 'Chat on WhatsApp';
+      modeMessage.classList.add('active'); modeMessage.setAttribute('aria-selected','true');
+      modeCall.classList.remove('active'); modeCall.setAttribute('aria-selected','false');
+    }
+  }
+  modeMessage.addEventListener('click', () => setMode('message'));
+  modeCall.addEventListener('click', () => setMode('call'));
+
+  // Lead form -> WhatsApp
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+    const text = `Hi, I'm ${name} (${phone}). I'm interested in *${service}*.` + (message ? ` ${message}` : '');
+    window.open(`https://wa.me/919670049794?text=${encodeURIComponent(text)}`, '_blank');
+  });
+</script>
+</body>
+</html>
